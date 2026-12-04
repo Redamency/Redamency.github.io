@@ -1,0 +1,15 @@
+---
+layout: default
+title: 关于
+description: 关于 Young 和这本手记。
+---
+{% assign profile = site.data.profile %}
+<article class="reading">
+  <a class="back" href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> 首页</a>
+  <header class="reading-head"><p class="overline" lang="en">About the journal</p><h1>关于 {{ profile.name | escape }}</h1></header>
+  <div class="prose">
+    <p>我是{{ profile.chinese_name | escape }}，也叫 {{ profile.name | escape }}。{{ profile.bio | escape }}</p>
+    <p>可以从首页的手记目录开始阅读，也可以用 RSS 阅读器订阅更新。</p>
+    <div class="reading-links"><a href="{{ '/#notes' | relative_url }}">阅读手记 →</a><a href="https://github.com/{{ profile.github | escape }}">GitHub ↗</a></div>
+  </div>
+</article>
