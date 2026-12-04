@@ -2,6 +2,10 @@
 
 Redamency 的个人博客。GitHub Pages 从 `master` 根目录构建 Jekyll 站点。
 
+## 更新个人资料
+
+修改 `_data/profile.yml` 可以更新首页上的名字、头像、简介、所在地、机构、兴趣和联系方式。
+
 ## 写手记
 
 在 `_posts/` 添加 `YYYY-MM-DD-slug.md`，然后写入标题、摘要和正文。例如：

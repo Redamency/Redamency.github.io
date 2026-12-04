@@ -1,4 +1,4 @@
-<!doctype html>
+{% assign profile = site.data.profile %}<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
@@ -15,18 +15,18 @@
   <a class="skip" href="#main">跳到正文</a>
   <div class="shell">
     <header class="masthead">
-      <a class="brand" href="{{ '/' | relative_url }}" aria-label="Young 的博客首页">
-        <img src="{{ '/assets/fieldbook.svg' | relative_url }}" width="32" height="34" alt="">Young<span>.</span>
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ profile.name | escape }} 的博客首页">
+        <img src="{{ '/assets/fieldbook.svg' | relative_url }}" width="32" height="34" alt="">{{ profile.name | escape }}<span>.</span>
       </a>
       <nav aria-label="主导航">
         <a href="{{ '/#notes' | relative_url }}">手记</a>
         <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>关于</a>
-        <a class="github" href="https://github.com/Redamency">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="github" href="https://github.com/{{ profile.github | escape }}">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
     <main id="main">{{ content }}</main>
     <footer>
-      <span>© {{ site.time | date: '%Y' }} Young</span>
+      <span>© {{ site.time | date: '%Y' }} {{ profile.name | escape }}</span>
       <a href="{{ '/index.xml' | relative_url }}">RSS 订阅 <span aria-hidden="true">↗</span></a>
     </footer>
   </div>

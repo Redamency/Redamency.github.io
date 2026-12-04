@@ -1,22 +1,32 @@
 ---
 layout: default
 ---
-<section class="cover" aria-labelledby="cover-title">
-  <div class="cover-copy">
-    <p class="overline"><span class="rule"></span> YOUNG’S JOURNAL</p>
-    <h1 id="cover-title" lang="en">Field<br><em>Notes<span>.</span></em></h1>
-    <p class="intro">Young 的个人手记。<br>从一段代码出发，记下对算法与系统的思考。</p>
-    <a class="read-button" href="#notes">阅读手记 <span aria-hidden="true">↓</span></a>
+{% assign profile = site.data.profile %}
+<section class="profile" aria-labelledby="profile-name">
+  <div class="profile-banner">
+    <img src="{{ '/assets/mountain-pass-1200.webp' | relative_url }}"
+      srcset="{{ '/assets/mountain-pass-640.webp' | relative_url }} 640w, {{ '/assets/mountain-pass-1200.webp' | relative_url }} 1200w"
+      sizes="(max-width: 760px) 90vw, (max-width: 1364px) 88vw, 1200px"
+      width="1200" height="800" alt="">
   </div>
-  <figure class="cover-art">
-    <div class="print">
-      <img src="{{ '/assets/mountain-pass-1200.webp' | relative_url }}"
-        srcset="{{ '/assets/mountain-pass-640.webp' | relative_url }} 640w, {{ '/assets/mountain-pass-1200.webp' | relative_url }} 1200w"
-        sizes="(max-width: 760px) 90vw, (max-width: 1300px) 51vw, 624px"
-        width="1200" height="800" fetchpriority="high" alt="一轮橘日落在群山之间，一条小径穿过墨绿色的山谷。">
+  <div class="profile-body">
+    <img class="avatar" src="{{ profile.avatar | relative_url }}" width="104" height="104" alt="{{ profile.name | escape }} 的头像">
+    <div class="profile-columns">
+      <div>
+        <h1 id="profile-name"><span lang="en">{{ profile.name | escape }}<b>.</b></span> <span class="chinese-name">{{ profile.chinese_name | escape }}</span></h1>
+        <p class="intro">{{ profile.bio | escape }}</p>
+        <div class="profile-links">
+          <a class="read-button" href="https://github.com/{{ profile.github | escape }}">@{{ profile.github | escape }} <span aria-hidden="true">↗</span></a>
+          <a class="mail-link" href="mailto:{{ profile.email | escape }}">邮件联系 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="profile-facts" aria-label="个人资料">
+        <div><dt>所在地</dt><dd>{{ profile.location | escape }}</dd></div>
+        <div><dt>机构</dt><dd lang="en">{{ profile.affiliation | escape }}</dd></div>
+        <div><dt>兴趣</dt><dd>{{ profile.interest | escape }}</dd></div>
+      </dl>
     </div>
-    <figcaption><span>封面作品《山径》</span><span>数字版画</span></figcaption>
-  </figure>
+  </div>
 </section>
 <section class="notes" id="notes" aria-labelledby="notes-title">
   <div class="section-head"><h2 id="notes-title">近期手记</h2><span lang="en">Journal entries</span></div>
