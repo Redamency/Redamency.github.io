@@ -1,0 +1,19 @@
+title: Young’s Fieldnotes
+description: Young 的个人手记，记录代码、系统与算法。
+url: https://redamency.github.io
+baseurl: ""
+lang: zh-CN
+timezone: Asia/Shanghai
+permalink: /notes/:slug/
+markdown: kramdown
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: note
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article class="reading">
+  <a class="back" href="{{ '/#notes' | relative_url }}"><span aria-hidden="true">←</span> 手记目录</a>
+  <header class="reading-head">
+    <time class="overline" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>
